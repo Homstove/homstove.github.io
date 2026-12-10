@@ -60,7 +60,7 @@
 
   /* Comment highlights */
   .hl-title{margin-top:40px;font-weight:700;color:var(--green);font-size:1.05rem;text-align:center}
-  .hl-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px;align-items:start}
+  .hl-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px;align-items:start}
   @media(max-width:1100px){.hl-row{grid-template-columns:1fr 1fr}}
   @media(max-width:620px){.hl-row{grid-template-columns:1fr}}
   .cmt{background:#fff;border:1px solid #e9e2d2;border-radius:16px;padding:16px 16px 14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
@@ -111,9 +111,9 @@
   .brand span{white-space:nowrap}
   .nav ul{gap:22px;margin-left:24px}
   @media(max-width:520px){.brand span{display:none!important}}
-  .vhero{position:relative;min-height:calc(100vh - 74px);min-height:calc(100svh - 74px);display:flex;align-items:center;overflow:hidden;background:#0b0f0c;color:var(--cream)}
+  .vhero{padding:0!important;position:relative;min-height:calc(100vh - 74px);min-height:calc(100svh - 74px);display:flex;align-items:center;overflow:hidden;background:#0b0f0c;color:var(--cream)}
   .vhero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
-  .vhero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,20,13,.9) 0%,rgba(8,20,13,.6) 40%,rgba(8,20,13,.05) 100%),linear-gradient(0deg,rgba(8,20,13,.85) 0%,rgba(8,20,13,0) 35%)}
+  .vhero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,20,13,.92) 0%,rgba(8,20,13,.6) 36%,rgba(8,20,13,0) 54%),linear-gradient(0deg,rgba(8,20,13,.85) 0%,rgba(8,20,13,0) 35%)}
   .vhero-in{position:relative;z-index:1;padding-top:60px;padding-bottom:110px;max-width:1140px;width:100%}
   .vhero-logo{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 3px var(--gold),0 8px 30px rgba(0,0,0,.5);margin-bottom:18px}
   .vhero-kicker{color:var(--gold-2);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;margin-bottom:12px}
@@ -124,6 +124,19 @@
   .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(4px)}
   .btn-ghost:hover{background:var(--wa);border-color:var(--wa)}
   .vhero-tag{margin-top:28px;color:var(--gold-2);font-size:1.05rem;opacity:.9}
+  /* split hero: text left, rider video right */
+  @media(min-width:901px){
+    .vhero-bg{left:auto;right:0;width:54%}
+    .vhero-shade{background:linear-gradient(90deg,#08140d 0%,#08140d 44%,rgba(8,20,13,.55) 50%,rgba(8,20,13,0) 58%)!important}
+    .vhero-in h1,.vhero-sub{max-width:520px}
+    .vhero h1{font-size:clamp(2rem,3.6vw,3.2rem)}
+  }
+  @media(max-width:900px){
+    .vhero{display:block;min-height:0}
+    .vhero-bg{position:relative;display:block;height:auto;aspect-ratio:16/9;object-position:center}
+    .vhero-shade{display:none}
+    .vhero-in{padding-top:28px;padding-bottom:70px}
+  }
   .vhero-down{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:1;color:var(--gold-2);font-size:2rem;text-decoration:none;animation:bob 1.8s ease-in-out infinite}
   @keyframes bob{50%{transform:translate(-50%,6px)}}
   @media(max-width:700px){.vhero-shade{background:linear-gradient(0deg,rgba(8,20,13,.95) 0%,rgba(8,20,13,.65) 55%,rgba(8,20,13,.35) 100%)}.vhero-in{padding-top:40px;padding-bottom:90px}.vhero-logo{width:68px;height:68px}}
@@ -257,7 +270,7 @@
 
 <main id="top">
   <section class="vhero">
-    <video class="vhero-bg" src="video/hero-rider.mp4" poster="video/hero-rider.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+    <video class="vhero-bg" src="video/hero-rider.mp4" poster="video/hero-rider.jpg" autoplay muted playsinline aria-hidden="true"></video>
     <div class="vhero-shade"></div>
     <div class="wrap vhero-in">
       <img class="vhero-logo" src="img/logo.png" alt="Homstove logo">
@@ -462,6 +475,11 @@
           <div class="cmt-foot">Like · Reply</div>
         </div>
         <div class="cmt">
+          <div class="cmt-top"><div class="cmt-src fb"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"/></svg></div><span><b>Facebook</b>Comment on our laddu post</span></div>
+          <div class="cmt-body"><div class="cmt-av" style="background:#8a5a3c">MS</div><div class="cmt-bubble"><b>Mona Shahab</b>Delicious🔥 Laddus were sweet and rich,my family finished the whole box in 2days</div></div>
+          <div class="cmt-foot">👍 1 like · Reply</div>
+        </div>
+        <div class="cmt">
           <div class="cmt-top"><div class="cmt-src ig"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 8c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.6 15.6 2.5c-1.5-.1-6-.1-7.5 0-1.5.1-2.8.4-3.9 1.5S2.7 6.5 2.6 8c-.1 1.5-.1 6 0 7.5.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 6 .1 7.5 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-6 0-7.5Zm-2 9.1a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 0 1 5 17.1c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 6.7 4.8C7.9 4.3 10.7 4.4 12 4.4s4.1-.1 5.3.4A3 3 0 0 1 19 6.5c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3Z"/></svg></div><span><b>Instagram</b>Comment on our Chicken Shami Kabab reel</span></div>
           <div class="cmt-body"><div class="cmt-av" style="background:#1f4d36">MB</div><div class="cmt-bubble"><b>muhammadbashirshahid</b>Very delicious all ingredients are natural. Fresh chicken 🐓 No artificial used. Healthy diet for everyone. Please try....</div></div>
           <div class="cmt-foot"><i>♥</i> 1 like · Reply</div>
@@ -485,6 +503,11 @@
           <div class="cmt-top"><div class="cmt-src fb"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"/></svg></div><span><b>Facebook</b>Comment on our reel</span></div>
           <div class="cmt-body"><div class="cmt-av" style="background:#1f4d36">MB</div><div class="cmt-bubble"><b>Muhammad Bashir Shahid</b>No doubt every bite delicious and tasty. All ingredients found while eating.</div></div>
           <div class="cmt-foot"><i>♥</i> Love · Reply</div>
+        </div>
+        <div class="cmt">
+          <div class="cmt-top"><div class="cmt-src fb"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"/></svg></div><span><b>Facebook</b>Comment on our post</span></div>
+          <div class="cmt-body"><div class="cmt-av" style="background:#5d6a62">CK</div><div class="cmt-bubble"><b>Ch Khalid</b>Really good quality</div></div>
+          <div class="cmt-foot">Like · Reply</div>
         </div>
       </div>
     </div>
