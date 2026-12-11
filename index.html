@@ -14,7 +14,7 @@
   gtag('config', 'G-R24TNV3LKL');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
   :root{--green:#1f4d36;--green-2:#2c6a4b;--green-soft:#e7efe9;--gold:#c9a24a;--gold-2:#e3c578;--cream:#fbf7ee;--ink:#1d241f;--muted:#5d6a62;--wa:#25a35a}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -124,19 +124,7 @@
   .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(4px)}
   .btn-ghost:hover{background:var(--wa);border-color:var(--wa)}
   .vhero-tag{margin-top:28px;color:var(--gold-2);font-size:1.05rem;opacity:.9}
-  /* split hero: text left, rider video right */
-  @media(min-width:901px){
-    .vhero-bg{left:auto;right:0;width:54%}
-    .vhero-shade{background:linear-gradient(90deg,#08140d 0%,#08140d 44%,rgba(8,20,13,.55) 50%,rgba(8,20,13,0) 58%)!important}
-    .vhero-in h1,.vhero-sub{max-width:520px}
-    .vhero h1{font-size:clamp(2rem,3.6vw,3.2rem)}
-  }
-  @media(max-width:900px){
-    .vhero{display:block;min-height:0}
-    .vhero-bg{position:relative;display:block;height:auto;aspect-ratio:16/9;object-position:center}
-    .vhero-shade{display:none}
-    .vhero-in{padding-top:28px;padding-bottom:70px}
-  }
+  @media(max-width:900px){.vhero-bg{object-position:68% 50%}}
   .vhero-down{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:1;color:var(--gold-2);font-size:2rem;text-decoration:none;animation:bob 1.8s ease-in-out infinite}
   @keyframes bob{50%{transform:translate(-50%,6px)}}
   @media(max-width:700px){.vhero-shade{background:linear-gradient(0deg,rgba(8,20,13,.95) 0%,rgba(8,20,13,.65) 55%,rgba(8,20,13,.35) 100%)}.vhero-in{padding-top:40px;padding-bottom:90px}.vhero-logo{width:68px;height:68px}}
@@ -241,6 +229,36 @@
 
   .fab{position:fixed;right:18px;bottom:18px;z-index:30;height:58px;padding:0 18px 0 14px;border-radius:999px;background:var(--wa);color:#fff;display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
   .fab .cnt{background:#fff;color:var(--wa);border-radius:999px;padding:0 8px;font-size:.85rem;display:none}
+
+  /* ===== Premium theme ===== */
+  :root{--green:#13342a;--green-2:#1d4a3a;--green-soft:#e9efe9;--gold:#b8924a;--gold-2:#d9bc7e;--cream:#f8f4ec;--ink:#1b1f1c;--muted:#6b6f68}
+  body{font-family:"Jost",system-ui,sans-serif;font-weight:400;letter-spacing:.005em;background:var(--cream)}
+  .serif,h1,h2,h3,.vhero h1,.soon h2{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:600;letter-spacing:.005em}
+  h2.serif,.head h2{font-size:clamp(2.1rem,3.6vw,3rem)!important;line-height:1.1}
+  .eyebrow,.vhero-kicker{font-family:"Jost",sans-serif;font-weight:500;letter-spacing:.32em!important;font-size:.72rem!important;color:var(--gold)!important;text-transform:uppercase}
+  .eyebrow::before,.eyebrow::after{content:"";display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin:0 12px;opacity:.7}
+  header{background:rgba(248,244,236,.92)!important;border-bottom:1px solid rgba(184,146,74,.25)!important}
+  .nav ul a{font-family:"Jost",sans-serif;font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:#3d433e}
+  .nav ul a:hover{color:var(--gold)}
+  .btn{border-radius:2px!important;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem!important;font-weight:500!important;padding:14px 26px!important}
+  .btn-gold{background:var(--gold)!important;color:#fff!important}
+  .btn-gold:hover{background:#a37f3b!important}
+  .btn-wa,.btn-wa2{border-radius:2px!important}
+  .fab{border-radius:999px!important}
+  .vhero h1{font-size:clamp(2.4rem,5.4vw,4.4rem)!important;font-weight:500!important;line-height:1.05}
+  .vhero h1 em{font-weight:500;color:var(--gold-2)}
+  .vhero-sub{font-weight:300;font-size:1.1rem;letter-spacing:.01em}
+  .vhero-logo{box-shadow:0 0 0 1px var(--gold-2),0 0 0 6px rgba(217,188,126,.15),0 10px 30px rgba(0,0,0,.5)!important}
+  .vhero-tag{font-family:"Cormorant Garamond",serif!important;font-style:italic;font-size:1.25rem!important}
+  .perk,.rev-card,.vid-card,.wide-vid,.cmt,.card{border-radius:6px!important;border-color:rgba(184,146,74,.28)!important;box-shadow:0 1px 2px rgba(0,0,0,.03),0 12px 30px -18px rgba(19,52,42,.25)!important}
+  .perk .ic{background:transparent!important;border:1px solid rgba(184,146,74,.45)}
+  .rev-text{font-family:"Cormorant Garamond",serif;font-size:1.18rem!important;line-height:1.5!important}
+  .stars{color:var(--gold)!important;letter-spacing:4px}
+  .rev-av,.cmt-av{font-family:"Jost",sans-serif}
+  .soon{border-radius:6px!important}
+  .soon .tag{border-radius:2px!important;background:transparent!important;color:var(--gold-2)!important;border:1px solid var(--gold-2);letter-spacing:.3em!important}
+  .vthumb .play{border-width:1px!important}
+  .gift{border-radius:6px!important}
 </style>
 </head>
 <body>
@@ -352,7 +370,7 @@
     <div class="wrap">
       <div class="head">
         <div class="eyebrow">Watch Homstove</div>
-        <h2 class="serif">See what's in the box 🎥</h2>
+        <h2 class="serif">See what's in the box</h2>
         <p>Short clips of our laddus, halwa, tikki and kababs.</p>
       </div>
       <div class="wide-vid">
@@ -398,7 +416,7 @@
     <div class="wrap">
       <div class="head">
         <div class="eyebrow">What Our Customers Say</div>
-        <h2 class="serif">Happy Customers ❤️</h2>
+        <h2 class="serif">Happy Customers</h2>
         <p>Real reviews from our valued customers in Rawalpindi &amp; Islamabad.</p>
       </div>
       <div class="reviews-grid">
@@ -467,7 +485,7 @@
         </div>
 
       </div>
-      <div class="hl-title">💬 Highlights from our comments</div>
+      <div class="hl-title">Highlights from our comments</div>
       <div class="hl-row">
         <div class="cmt">
           <div class="cmt-top"><div class="cmt-src fb"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"/></svg></div><span><b>Facebook</b>Comment on our Channay ki Daal ki Tikki post</span></div>
