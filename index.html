@@ -402,6 +402,12 @@
     .g6-feat li{width:50%;padding:0 10px}
     .g6-feat li:nth-child(3){border-left:0}
   }
+
+  /* ===== Sharper logo ===== */
+  .brand img.brand-logo{width:auto;height:66px;border-radius:0;box-shadow:none;filter:drop-shadow(0 4px 10px rgba(19,52,42,.25))}
+  .nav{height:88px}
+  @media(max-width:560px){.brand img.brand-logo{height:56px}.nav{height:76px}}
+  .foot-brand img.foot-logo{width:auto;height:110px;border-radius:0;box-shadow:none}
 </style>
 </head>
 <body>
@@ -420,7 +426,7 @@
 <div class="topbar">Free delivery on orders above Rs. 5,000 · Rawalpindi &amp; Islamabad</div>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><img src="img/logo.png" alt="Homstove logo"><span><b>Homstove</b><small>The House of Taste</small></span></a>
+    <a class="brand" href="#top" aria-label="Homstove home"><img class="brand-logo" src="img/logo-wide.png" alt="Homstove · The House of Taste"></a>
     <ul>
       <li><a href="#shop">Chai ka Saathi</a></li>
       <li><a href="#frozen">Frozen Foods</a></li>
@@ -793,7 +799,7 @@
 <footer id="contact">
   <div class="wrap foot">
     <div class="foot-brand">
-      <img src="img/logo.png" alt="Homstove">
+      <img class="foot-logo" src="img/logo-wide.png" alt="Homstove · The House of Taste">
       <p>The House of Taste. Traditional homemade delicacies for your home.</p>
       <div class="tag">Jo alfaaz na keh sakay, wo saughaat keh de</div>
     </div>
