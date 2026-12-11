@@ -16,7 +16,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --green:#13342a; --green-2:#1d4a3a; --green-3:#0c241c;
@@ -279,6 +279,71 @@
   @media(max-width:520px){.buy .add{padding:14px 12px;letter-spacing:.1em;min-width:0}.pc .bd{padding:22px 20px 24px}.step button{width:34px}.step output{min-width:52px}}
   .fab{display:none}
   .fab.on{display:flex}
+
+  /* ===== Trendy & elegant theme (v3) ===== */
+  :root{--serif:"Playfair Display",Georgia,serif;--sans:"Outfit",system-ui,sans-serif;--script:"Lobster",cursive;
+        --gold:#c08a2e;--gold-2:#e8bf6a;--gold-3:#fbefd5;--ivory:#fbf6ee;--paper:#ffffff;--ink:#1a1a1a;--muted:#5b5f5a;--blush:#f6e3d3;--terra:#b8553a}
+  body{font-size:17px;font-weight:400;color:var(--ink)}
+  .head h2,.story h2,.hero h1{font-family:var(--serif);font-weight:800;letter-spacing:-.01em}
+  .head h2 em,.story h2 em,.hero h1 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--gold);letter-spacing:0}
+  .hero h1 em{color:var(--gold-2)}
+  .head h2{font-size:clamp(2.4rem,4.6vw,3.8rem)}
+  .head p,.story p,.hero p,.pc p,.gift p,.prm span,footer ul,.foot-brand p{font-weight:400}
+  .head p{font-size:1.12rem;color:#4b4f4a}
+  .eyebrow{font-weight:600;font-size:.8rem;letter-spacing:.26em}
+  .btn{font-weight:600;font-size:.82rem;letter-spacing:.12em;border-radius:999px;padding:15px 28px}
+  .btn-green{background:var(--green);color:#fff}
+  .nav ul a{font-weight:500;font-size:.82rem;color:#22302a}
+  .brand b{font-family:var(--script);font-weight:400;font-size:1.9rem;color:var(--green)}
+  .brand small{font-family:var(--sans);font-style:normal;font-weight:500;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+  .hero-tag,.gift .q,.foot-brand .tag{font-family:var(--script);font-style:normal}
+  .hero p{font-size:1.18rem}
+  /* promises: bold & colourful */
+  .promises{background:linear-gradient(90deg,#13342a,#1d4a3a);border:0}
+  .prm{border-left:1px solid rgba(232,191,106,.25);padding:34px 18px}
+  .prm svg{width:58px;height:58px;padding:13px;border-radius:50%;background:var(--gold-2);color:var(--green);margin-bottom:14px}
+  .prm b{font-family:var(--serif);font-weight:700;font-size:1.35rem;color:#fff}
+  .prm span{color:#d9e4dc;font-size:.95rem}
+  @media(max-width:860px){.prm{border-top-color:rgba(232,191,106,.25)}}
+  /* product cards */
+  .pc{border-radius:18px;overflow:hidden;border:0;box-shadow:0 18px 40px -24px rgba(19,52,42,.45)}
+  .pc h3{font-family:var(--serif);font-weight:700;font-size:1.6rem}
+  .pc .sub{font-weight:600;letter-spacing:.18em}
+  .pc .price{font-family:var(--serif);font-weight:800;font-size:1.7rem;color:var(--terra)}
+  .ribbon{border-radius:999px;font-weight:600;letter-spacing:.14em;background:var(--gold-2);color:var(--green)}
+  .soon .ribbon{background:var(--terra);color:#fff}
+  .step{border-radius:999px;overflow:hidden;border-color:rgba(19,52,42,.2)}
+  .step output{font-weight:600}
+  .chip{border-radius:999px;font-weight:500}
+  .wide-cap b,.vid-card .cap{font-family:var(--serif);font-weight:700}
+  .wide-vid,.vthumb{border-radius:16px;overflow:hidden}
+  .story-img img{border-radius:18px}
+  .story-img::before{border-radius:22px}
+  .gift{background:linear-gradient(135deg,#b8553a,#c08a2e)}
+  .gift .q{color:#fff;font-size:clamp(2.2rem,5vw,3.8rem)}
+  .gift p{color:#fff3e6}
+  .gift .btn-gold{background:#fff;color:var(--terra)}
+  /* reviews & comments: moving sliders */
+  #reviews{background:linear-gradient(180deg,#f6e3d3 0%,#fbefd5 55%,#fbf6ee 100%);overflow:hidden}
+  .marquee{overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);padding:10px 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .track{display:flex;gap:24px;width:max-content;animation:slide 70s linear infinite}
+  .track.right{animation-name:slideR;animation-duration:80s}
+  .marquee:hover .track{animation-play-state:paused}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 12px))}}
+  @keyframes slideR{from{transform:translateX(calc(-50% - 12px))}to{transform:translateX(0)}}
+  @media(prefers-reduced-motion:reduce){.track{animation:none}.marquee{overflow-x:auto}}
+  .track .rev-card{width:360px;flex:none;background:#fff;border:0;border-radius:22px;box-shadow:0 16px 36px -22px rgba(120,60,30,.45);padding:30px 28px}
+  .track .rev-card::before{content:"“";color:var(--gold-2);font-family:var(--serif);font-size:4.5rem;top:4px}
+  .track .rev-text{font-family:var(--sans);font-style:normal;font-weight:500;font-size:1.05rem;line-height:1.6;color:#2a2a2a}
+  .track .stars{color:#e0a526;font-size:1.1rem}
+  .track .rev-av{background:linear-gradient(135deg,var(--terra),var(--gold));color:#fff;font-weight:600}
+  .track .rev-author b{font-weight:600;color:var(--green)}
+  .track .cmt{width:310px;flex:none;border:0;border-radius:20px;box-shadow:0 14px 30px -22px rgba(0,0,0,.35);align-self:flex-start}
+  .track .cmt-bubble{font-size:.95rem}
+  @media(max-width:600px){.track .rev-card{width:290px;padding:24px 22px}.track .cmt{width:270px}.track{gap:16px}}
+  .hl-title{margin:40px 0 18px}
+  .hl-title .eyebrow{color:var(--terra)}
+  footer h4{font-family:var(--serif);font-weight:700}
 </style>
 </head>
 <body>
@@ -434,7 +499,8 @@
         <h2>Loved by <em>our families</em></h2>
         <p>Real reviews from our customers in Rawalpindi &amp; Islamabad.</p>
       </div>
-      <div class="reviews-grid">
+      <div class="marquee" aria-label="Customer reviews">
+        <div class="track left">
 
         <div class="rev-card">
           <div class="stars">★★★★★</div>
@@ -499,9 +565,76 @@
           </div>
         </div>
 
+      <div class="dup" aria-hidden="true" style="display:contents">
+
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p class="rev-text">"Absolutely loved the Nashastay Ki Pinni box! Fresh, delicious, and full of traditional taste. Excellent quality and packaging. Definitely worth ordering. Highly recommended!"</p>
+          <div class="rev-author">
+            <div class="rev-av">AS</div>
+            <div><b>Agha Saqlain</b><br><small>via Facebook · Recommends Homstove</small></div>
+          </div>
+        </div>
+
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p class="rev-text">"Alsi kay laddoo tastes very good with perfect blend of all ingredients. Very soft and yummy. I will love to recommend my friends &amp; family!"</p>
+          <div class="rev-author">
+            <div class="rev-av">HC</div>
+            <div><b>Happy Customer</b><br><small>via Instagram</small></div>
+          </div>
+        </div>
+
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p class="rev-text">"Ordered the desi ghee one. It was really fresh and delicious. Everyone loved it. Would recommend it 👌"</p>
+          <div class="rev-author">
+            <div class="rev-av">DS</div>
+            <div><b>Dayyan Sadiq</b><br><small>via Facebook · Recommends Homstove</small></div>
+          </div>
+        </div>
+
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p class="rev-text">"Consistent in cleanliness and quality. Fast delivery · Healthy options · Great food · Great dessert"</p>
+          <div class="rev-author">
+            <div class="rev-av">UK</div>
+            <div><b>Urgunoon Saleem Khan</b><br><small>via Facebook · Recommends Homstove</small></div>
+          </div>
+        </div>
+
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p class="rev-text">"Ordered koftay and kabab, highly satisfied with the taste and quality.. highly recommend 😍"</p>
+          <div class="rev-author">
+            <div class="rev-av">SW</div>
+            <div><b>Sadaf Waqas</b><br><small>via Facebook · Recommends Homstove</small></div>
+          </div>
+        </div>
+
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p class="rev-text">"Perfect in taste... Loved it ❤️"</p>
+          <div class="rev-author">
+            <div class="rev-av">MB</div>
+            <div><b>Muhammad Bashir Shahid</b><br><small>via Facebook · Recommends Homstove</small></div>
+          </div>
+        </div>
+
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p class="rev-text">"Its fresh &amp; very tasty 😊👍"</p>
+          <div class="rev-author">
+            <div class="rev-av">FS</div>
+            <div><b>Faizan Shahzad</b><br><small>via Facebook · Recommends Homstove</small></div>
+          </div>
+        </div>
+
+      </div></div>
       </div>
       <div class="hl-title"><div class="eyebrow">Highlights from our comments</div></div>
-      <div class="hl-row">
+      <div class="marquee" aria-label="Comments from Facebook and Instagram">
+        <div class="track right">
         <div class="cmt">
           <div class="cmt-top"><div class="cmt-src fb"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"/></svg></div><span><b>Facebook</b>Comment on our Channay ki Daal ki Tikki post</span></div>
           <div class="cmt-body"><div class="cmt-av" style="background:#8a5a3c">MS</div><div class="cmt-bubble"><b>Mona Shahab</b>Truly lajawab and full of taste will order again</div></div>
@@ -542,6 +675,48 @@
           <div class="cmt-body"><div class="cmt-av" style="background:#5d6a62">CK</div><div class="cmt-bubble"><b>Ch Khalid</b>Really good quality</div></div>
           <div class="cmt-foot">Like · Reply</div>
         </div>
+      <div class="dup" aria-hidden="true" style="display:contents">
+        <div class="cmt">
+          <div class="cmt-top"><div class="cmt-src fb"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"/></svg></div><span><b>Facebook</b>Comment on our Channay ki Daal ki Tikki post</span></div>
+          <div class="cmt-body"><div class="cmt-av" style="background:#8a5a3c">MS</div><div class="cmt-bubble"><b>Mona Shahab</b>Truly lajawab and full of taste will order again</div></div>
+          <div class="cmt-foot">Like · Reply</div>
+        </div>
+        <div class="cmt">
+          <div class="cmt-top"><div class="cmt-src fb"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"/></svg></div><span><b>Facebook</b>Comment on our laddu post</span></div>
+          <div class="cmt-body"><div class="cmt-av" style="background:#8a5a3c">MS</div><div class="cmt-bubble"><b>Mona Shahab</b>Delicious🔥 Laddus were sweet and rich,my family finished the whole box in 2days</div></div>
+          <div class="cmt-foot">👍 1 like · Reply</div>
+        </div>
+        <div class="cmt">
+          <div class="cmt-top"><div class="cmt-src ig"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 8c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.6 15.6 2.5c-1.5-.1-6-.1-7.5 0-1.5.1-2.8.4-3.9 1.5S2.7 6.5 2.6 8c-.1 1.5-.1 6 0 7.5.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 6 .1 7.5 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-6 0-7.5Zm-2 9.1a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 0 1 5 17.1c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 6.7 4.8C7.9 4.3 10.7 4.4 12 4.4s4.1-.1 5.3.4A3 3 0 0 1 19 6.5c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3Z"/></svg></div><span><b>Instagram</b>Comment on our Chicken Shami Kabab reel</span></div>
+          <div class="cmt-body"><div class="cmt-av" style="background:#1f4d36">MB</div><div class="cmt-bubble"><b>muhammadbashirshahid</b>Very delicious all ingredients are natural. Fresh chicken 🐓 No artificial used. Healthy diet for everyone. Please try....</div></div>
+          <div class="cmt-foot"><i>♥</i> 1 like · Reply</div>
+        </div>
+        <div class="cmt">
+          <div class="cmt-top"><div class="cmt-src fb"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"/></svg></div><span><b>Facebook</b>Comment on our Shami Kabab post</span></div>
+          <div class="cmt-body"><div class="cmt-av" style="background:#1f4d36">MB</div><div class="cmt-bubble"><b>Muhammad Bashir Shahid</b>Homestove Food Products are tasty, nutritious, and very well presented. 👍</div></div>
+          <div class="cmt-foot"><i>♥</i> Love · Reply</div>
+        </div>
+        <div class="cmt">
+          <div class="cmt-top"><div class="cmt-src ig"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 8c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.6 15.6 2.5c-1.5-.1-6-.1-7.5 0-1.5.1-2.8.4-3.9 1.5S2.7 6.5 2.6 8c-.1 1.5-.1 6 0 7.5.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 6 .1 7.5 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-6 0-7.5Zm-2 9.1a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 0 1 5 17.1c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 6.7 4.8C7.9 4.3 10.7 4.4 12 4.4s4.1-.1 5.3.4A3 3 0 0 1 19 6.5c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3Z"/></svg></div><span><b>Instagram</b>Comment on our post</span></div>
+          <div class="cmt-body"><div class="cmt-av" style="background:#c9a24a">A</div><div class="cmt-bubble"><b>alpha.p4polymer01</b>Unique taste, naturally sweetend, love the taste</div></div>
+          <div class="cmt-foot">Reply</div>
+        </div>
+        <div class="cmt">
+          <div class="cmt-top"><div class="cmt-src fb"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"/></svg></div><span><b>Facebook</b>Comment on our Alsi &amp; Nashasta Laddu post</span></div>
+          <div class="cmt-body"><div class="cmt-av" style="background:#2c6a4b">MM</div><div class="cmt-bubble"><b>Muhammad Munir</b>Really it’s very delicious and healthy.</div></div>
+          <div class="cmt-foot"><i>♥</i> 1 like · Reply</div>
+        </div>
+        <div class="cmt">
+          <div class="cmt-top"><div class="cmt-src fb"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"/></svg></div><span><b>Facebook</b>Comment on our reel</span></div>
+          <div class="cmt-body"><div class="cmt-av" style="background:#1f4d36">MB</div><div class="cmt-bubble"><b>Muhammad Bashir Shahid</b>No doubt every bite delicious and tasty. All ingredients found while eating.</div></div>
+          <div class="cmt-foot"><i>♥</i> Love · Reply</div>
+        </div>
+        <div class="cmt">
+          <div class="cmt-top"><div class="cmt-src fb"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"/></svg></div><span><b>Facebook</b>Comment on our post</span></div>
+          <div class="cmt-body"><div class="cmt-av" style="background:#5d6a62">CK</div><div class="cmt-bubble"><b>Ch Khalid</b>Really good quality</div></div>
+          <div class="cmt-foot">Like · Reply</div>
+        </div>
+      </div></div>
       </div>
     </div>
   </section>
