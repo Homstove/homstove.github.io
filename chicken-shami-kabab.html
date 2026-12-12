@@ -798,7 +798,7 @@
         <p class="lede">These are homestyle chicken shami kababs, made at home the way you'd make them yourself if you had the time. We freeze them so they're ready to fry whenever you need them. Serve them with chutney and onions, or roll one into a paratha.</p>
         <div class="badges"><span>Homemade</span><span>No added preservatives</span><span>Ready to fry</span></div>
         <div class="buybox" id="buy">
-          <div class="pricing"><b>Rs. 500</b><small>per dozen</small><span class="fd">Free delivery above Rs. 5,000</span></div>
+          <div class="pricing"><b data-priceout="kabab">Rs. 500</b><small>for <span data-qtyout="kabab">1 dozen</span> · Rs. 500 per dozen</small><span class="fd">Free delivery above Rs. 5,000</span></div>
           <div class="buy">
             <div class="step"><button type="button" data-pick="kabab" data-d="-1" aria-label="Less Chicken Shami Kabab">−</button><output id="pick-kabab" data-pickout="kabab">1 dozen</output><button type="button" data-pick="kabab" data-d="1" aria-label="More Chicken Shami Kabab">+</button></div>
             <button class="btn btn-green add" type="button" data-add="kabab"><svg width="17" height="17"><use href="#bag"/></svg>Add to cart</button>
@@ -867,7 +867,7 @@
 </main>
 
 <div class="sbar" id="sbar">
-  <div class="nm"><b>Chicken Shami Kabab</b><small>Rs. 500 / dozen · <output data-pickout="kabab">1 dozen</output></small></div>
+  <div class="nm"><b>Chicken Shami Kabab</b><small><span data-priceout="kabab">Rs. 500</span> · <output data-pickout="kabab">1 dozen</output></small></div>
   <button class="btn btn-green add" type="button" data-add="kabab"><svg width="16" height="16"><use href="#bag"/></svg>Add to cart</button>
 </div>
 
@@ -885,7 +885,7 @@
         <li><a href="nashasta-ladu.html">Nashasta Ladu</a></li>
         <li><a href="channay-ki-daal-ki-tikki.html">Channay ki Daal ki Tikki</a></li>
         <li><a href="chicken-shami-kabab.html">Chicken Shami Kabab</a></li>
-        <li><a href="index.html#frozen">Seekh Kabab (coming soon)</a></li>
+        <li><a href="seekh-kabab.html">Seekh Kabab (coming soon)</a></li>
       </ul>
     </div>
     <div>
@@ -962,6 +962,10 @@ const save = ()=>{ try{ localStorage.setItem("homstove-cart", JSON.stringify(car
 const rs = n => "Rs. " + Math.round(n).toLocaleString("en-PK");
 const q = (p,n) => n + " " + p.unit;
 const round = n => Math.round(n*10)/10;
+function showPick(p){
+  document.querySelectorAll('[data-pickout="'+p.id+'"],[data-qtyout="'+p.id+'"]').forEach(o=>o.textContent = q(p,pick[p.id]));
+  document.querySelectorAll('[data-priceout="'+p.id+'"]').forEach(o=>o.textContent = rs(pick[p.id]*p.price));
+}
 
 function card(p){
   return `<article class="pc">
@@ -986,7 +990,7 @@ function toast(t){ const el=document.getElementById("toast"); el.textContent=t; 
 
 document.addEventListener("click", e=>{
   const pb = e.target.closest("[data-pick]");
-  if(pb){ const p = products.find(x=>x.id===pb.dataset.pick); pick[p.id] = Math.max(p.step, round(pick[p.id] + p.step*Number(pb.dataset.d))); document.querySelectorAll("[data-pickout='"+p.id+"']").forEach(o=>o.textContent = q(p,pick[p.id])); return; }
+  if(pb){ const p = products.find(x=>x.id===pb.dataset.pick); pick[p.id] = Math.max(p.step, round(pick[p.id] + p.step*Number(pb.dataset.d))); showPick(p); return; }
   const ab = e.target.closest("[data-add]");
   if(ab){ const p = products.find(x=>x.id===ab.dataset.add); cart[p.id] = round((cart[p.id]||0) + pick[p.id]); save(); render();
     ab.classList.add("done"); ab.lastChild.textContent = "Added ✓"; setTimeout(()=>{ab.classList.remove("done"); ab.lastChild.textContent="Add to cart";},1600);
