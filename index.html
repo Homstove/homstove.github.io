@@ -408,6 +408,60 @@
   .nav{height:96px}
   @media(max-width:560px){.brand img.brand-logo{width:60px;height:60px}.nav{height:76px}}
   .foot-brand img.foot-logo{width:130px;height:130px;border-radius:50%;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+
+  /* ===== Header v2: round logo + wide logo + tagline + nav row ===== */
+  .hdr2 .hrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:104px;gap:16px}
+  .hdr2 .brand{justify-self:start}
+  .hdr2 .nav-r{justify-self:end}
+  .hcenter{display:flex;align-items:center;gap:18px;text-decoration:none}
+  .wide-logo{height:62px;width:auto;filter:drop-shadow(0 4px 10px rgba(19,52,42,.25))}
+  .htag{font-family:var(--script);font-size:1.6rem;color:var(--green);line-height:1.15;white-space:nowrap}
+  .wide-logo{height:70px!important}
+  .htag i{font-style:normal;color:var(--terra,#b8553a)}
+  .hnav{border-top:1px solid var(--line)}
+  .hnav ul{display:flex;justify-content:center;gap:42px;list-style:none;height:48px;align-items:center}
+  .hnav a{text-decoration:none;font-size:.8rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#22302a;position:relative;padding:6px 0}
+  .hnav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+  .hnav a:hover{color:var(--gold)}
+  .hnav a:hover::after{transform:scaleX(1)}
+  section{scroll-margin-top:160px}
+  @media(max-width:900px){.hnav ul{gap:22px;overflow-x:auto;justify-content:flex-start;padding:0 20px;scrollbar-width:none}.hnav ul::-webkit-scrollbar{display:none}.hnav li{flex:none}}
+  @media(max-width:760px){.wide-logo{display:none}.htag{font-size:1.15rem;text-align:center;max-width:170px;white-space:normal}.hdr2 .hrow{height:84px}}
+  @media(max-width:560px){.hdr2 .brand img.brand-logo{width:58px;height:58px}}
+  .hero{min-height:calc(100svh - 186px)}
+
+  /* ---------- leave-a-review box ---------- */
+  .rv-box{max-width:760px;margin:56px auto 0;background:#fff;border-radius:26px;padding:42px 44px;box-shadow:0 22px 50px -30px rgba(120,60,30,.5);position:relative}
+  .rv-box h3{font-family:var(--serif);font-weight:800;font-size:clamp(1.8rem,3.4vw,2.4rem);color:var(--green);text-align:center;margin:0 0 6px}
+  .rv-box h3 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--gold)}
+  .rv-box .rv-sub{text-align:center;color:#4b4f4a;margin:0 0 26px;font-size:1.02rem}
+  .rv-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:600px){.rv-box{padding:30px 22px;border-radius:20px}.rv-row{grid-template-columns:1fr}}
+  .rv-f{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+  .rv-f label,.rv-f .lbl{font-weight:600;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+  .rv-f label small{text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)}
+  .rv-f input,.rv-f select,.rv-f textarea{font:inherit;font-size:1rem;padding:13px 16px;border:1.5px solid rgba(19,52,42,.18);border-radius:14px;background:#fffdf8;color:var(--ink);width:100%;box-sizing:border-box}
+  .rv-f textarea{min-height:120px;resize:vertical}
+  .rv-f input:focus,.rv-f select:focus,.rv-f textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(192,138,46,.18)}
+  .rv-stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;border:0;padding:0;margin:0}
+  .rv-stars input{position:absolute;opacity:0;width:1px;height:1px}
+  .rv-stars label{font-size:2.3rem;line-height:1;color:#e6d8bf;cursor:pointer;transition:color .15s,transform .15s;text-transform:none;letter-spacing:0}
+  .rv-stars label:hover,.rv-stars label:hover~label,.rv-stars input:checked~label{color:#e0a526}
+  .rv-stars label:hover{transform:scale(1.12)}
+  .rv-stars input:focus-visible+label{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+  .rv-hp{position:absolute!important;left:-9999px!important;height:0;overflow:hidden}
+  .rv-count{align-self:flex-end;font-size:.78rem;color:var(--muted)}
+  .rv-actions{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:6px}
+  .rv-box .btn-green{border:0;cursor:pointer;min-width:230px}
+  .rv-box .btn-green[disabled]{opacity:.6;cursor:wait}
+  .rv-note{font-size:.85rem;color:var(--muted);text-align:center;margin:0}
+  .rv-msg{display:none;text-align:center;padding:14px 18px;border-radius:14px;font-weight:500}
+  .rv-msg.err{display:block;background:#fbe7e1;color:#8a2f1c}
+  .rv-done{display:none;text-align:center;padding:18px 0}
+  .rv-done .big{font-family:var(--script);font-size:2.6rem;color:var(--gold);margin:0}
+  .rv-done p{color:#4b4f4a;margin:8px 0 0}
+  .rv-box.sent form{display:none}
+  .rv-box.sent .rv-done{display:block}
 </style>
 </head>
 <body>
@@ -424,22 +478,29 @@
 </defs></svg>
 
 <div class="topbar">Free delivery on orders above Rs. 5,000 · Rawalpindi &amp; Islamabad</div>
-<header>
-  <div class="wrap nav">
+<header class="hdr2">
+  <div class="wrap hrow">
     <a class="brand" href="#top" aria-label="Homstove home"><img class="brand-logo" src="img/logo-round.png" alt="Homstove · The House of Taste"></a>
-    <ul>
-      <li><a href="#shop">Chai ka Saathi</a></li>
-      <li><a href="#frozen">Frozen Foods</a></li>
-      <li><a href="#story">Our Recipe</a></li>
-      <li><a href="#videos">Videos</a></li>
-      <li><a href="#reviews">Reviews</a></li>
-    </ul>
+    <a class="hcenter" href="#top" aria-label="Homstove home">
+      <img class="wide-logo" src="img/logo-wide.png" alt="">
+      <span class="htag">Made with love. Served with nostalgia. <i>♡</i></span>
+    </a>
     <div class="nav-r">
       <a class="icon-btn hide-sm" href="https://www.instagram.com/homstove/" target="_blank" rel="noopener" aria-label="Homstove on Instagram"><svg><use href="#ig"/></svg></a>
       <a class="icon-btn hide-sm" href="https://www.facebook.com/homstove/" target="_blank" rel="noopener" aria-label="Homstove on Facebook"><svg><use href="#fb"/></svg></a>
       <button class="icon-btn" type="button" data-open-cart aria-label="Open cart"><svg><use href="#bag"/></svg><span class="badge" data-count></span></button>
     </div>
   </div>
+  <nav class="hnav" aria-label="Main">
+    <ul class="wrap">
+      <li><a href="#shop">Chai ka Saathi</a></li>
+      <li><a href="#frozen">Frozen Foods</a></li>
+      <li><a href="#story">Our Recipe</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#gifting">Gifting</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+    </ul>
+  </nav>
 </header>
 
 <main id="top">
@@ -792,6 +853,54 @@
         </div>
       </div></div>
       </div>
+
+      <div class="rv-box" id="leave-review">
+        <h3>Tried our food? <em>Tell us!</em></h3>
+        <p class="rv-sub">Your review helps other families find Homstove, and helps Ammi Jaan's kitchen keep getting better.</p>
+        <form id="rvForm" novalidate>
+          <div class="rv-f">
+            <span class="lbl" id="rvStarsLbl">Your rating</span>
+            <fieldset class="rv-stars" aria-labelledby="rvStarsLbl">
+              <input type="radio" id="rs5" name="rating" value="5"><label for="rs5" title="5 stars - Loved it">★</label>
+              <input type="radio" id="rs4" name="rating" value="4"><label for="rs4" title="4 stars - Very good">★</label>
+              <input type="radio" id="rs3" name="rating" value="3"><label for="rs3" title="3 stars - Good">★</label>
+              <input type="radio" id="rs2" name="rating" value="2"><label for="rs2" title="2 stars - Okay">★</label>
+              <input type="radio" id="rs1" name="rating" value="1"><label for="rs1" title="1 star - Not good">★</label>
+            </fieldset>
+          </div>
+          <div class="rv-row">
+            <div class="rv-f"><label for="rvName">Your name</label><input id="rvName" name="name" maxlength="60" autocomplete="name" placeholder="e.g. Ayesha Khan"></div>
+            <div class="rv-f"><label for="rvCity">City / area <small>(optional)</small></label><input id="rvCity" name="city" maxlength="60" placeholder="e.g. Islamabad, F-10"></div>
+          </div>
+          <div class="rv-f">
+            <label for="rvProduct">What did you try?</label>
+            <select id="rvProduct" name="product">
+              <option value="">Choose a product</option>
+              <option>Alsi Ladu</option>
+              <option>Nashasta Ladu</option>
+              <option>Channay ki Daal ki Tikki</option>
+              <option>Chicken Shami Kabab</option>
+              <option>Gift box / custom order</option>
+              <option>More than one</option>
+            </select>
+          </div>
+          <div class="rv-f">
+            <label for="rvText">Your review</label>
+            <textarea id="rvText" name="review" maxlength="800" placeholder="How was the taste, freshness, packaging and delivery?"></textarea>
+            <span class="rv-count" id="rvCount">0 / 800</span>
+          </div>
+          <div class="rv-hp" aria-hidden="true"><label for="rvWeb">Leave this empty</label><input id="rvWeb" name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="rv-msg" id="rvMsg" role="alert"></div>
+          <div class="rv-actions">
+            <button class="btn btn-green" type="submit" id="rvBtn">Post my review</button>
+            <p class="rv-note">Reviews appear on the site after a quick check by our team.</p>
+          </div>
+        </form>
+        <div class="rv-done" id="rvDone" role="status">
+          <p class="big">Shukriya! ♡</p>
+          <p>Your review has reached us. It will show here once our team has seen it.</p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -982,6 +1091,66 @@ function send(num){
 
 document.getElementById("yr").textContent = new Date().getFullYear();
 render();
+</script>
+<script>
+/* ===== Website reviews (Google Sheet + approve) =====
+   Paste your Apps Script Web app URL between the quotes below.
+   Until it is set, the form sends the review to WhatsApp instead. */
+const REVIEWS_API = "https://script.google.com/macros/s/AKfycbxORV5JhytDLjbRSlOQvGvWXghTX-aXNR_7uxR5shbYZPDCMAUa7UA0zsrxIlgLf7Is/exec";
+const REVIEWS_WA = "923315680310";
+(function(){
+  const form=document.getElementById("rvForm"); if(!form) return;
+  const box=document.getElementById("leave-review"), msg=document.getElementById("rvMsg"),
+        btn=document.getElementById("rvBtn"), txt=document.getElementById("rvText"), cnt=document.getElementById("rvCount");
+  txt.addEventListener("input",()=>{cnt.textContent=txt.value.length+" / 800"});
+  const err=t=>{msg.textContent=t;msg.className="rv-msg err"};
+  form.addEventListener("input",()=>{msg.className="rv-msg"});
+  form.addEventListener("submit",async ev=>{
+    ev.preventDefault(); msg.className="rv-msg";
+    const f=new FormData(form), d={};
+    ["name","city","product","review","website"].forEach(k=>d[k]=(f.get(k)||"").toString().trim());
+    d.rating=Number(f.get("rating")||0);
+    if(!d.rating) return err("Please tap the stars to give a rating.");
+    if(!d.name) return err("Please add your name.");
+    if(d.review.length<3) return err("Please write a few words about your experience.");
+    if(!REVIEWS_API){
+      const t="Homstove review\n"+"★".repeat(d.rating)+"\n"+d.review+"\n— "+d.name+(d.city?", "+d.city:"")+(d.product?"\nProduct: "+d.product:"");
+      window.open("https://wa.me/"+REVIEWS_WA+"?text="+encodeURIComponent(t),"_blank","noopener"); box.classList.add("sent"); return;
+    }
+    btn.disabled=true; btn.textContent="Sending…";
+    try{
+      // text/plain + no-cors: Google Apps Script accepts it without a CORS pre-check
+      await fetch(REVIEWS_API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});
+      box.classList.add("sent");
+      try{ gtag && gtag('event','review_submitted',{rating:d.rating}); }catch(_){}
+    }catch(e){
+      err("Sorry, that didn't go through. Please check your internet and try again.");
+    }finally{ btn.disabled=false; btn.textContent="Post my review"; }
+  });
+
+  // Show approved reviews at the front of the moving reviews slider
+  if(!REVIEWS_API) return;
+  fetch(REVIEWS_API).then(r=>r.json()).then(data=>{
+    const list=(data&&data.reviews)||[]; if(!list.length) return;
+    const track=document.querySelector("#reviews .track.left"); if(!track) return;
+    const dup=track.querySelector(".dup");
+    const card=r=>{
+      const el=document.createElement("div"); el.className="rev-card";
+      const n=String(r.name||"Customer").slice(0,60), rt=Math.max(1,Math.min(5,Math.round(r.rating)||5));
+      const ini=(n.match(/\p{L}+/gu)||[]).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"H";
+      const st=document.createElement("div"); st.className="stars"; st.textContent="★".repeat(rt)+"☆".repeat(5-rt);
+      const p=document.createElement("p"); p.className="rev-text"; p.textContent="“"+String(r.review||"")+"”";
+      const au=document.createElement("div"); au.className="rev-author";
+      const av=document.createElement("div"); av.className="rev-av"; av.textContent=ini;
+      const who=document.createElement("div"); const b=document.createElement("b"); b.textContent=n;
+      const sm=document.createElement("small"); sm.textContent=["via homstove.github.io",r.city,r.product].filter(Boolean).join(" · ");
+      who.append(b,document.createElement("br"),sm); au.append(av,who); el.append(st,p,au); return el;
+    };
+    // add to both halves so the endless slide stays seamless
+    const first=track.querySelector(".rev-card"), dFirst=dup&&dup.firstChild;
+    list.forEach(r=>{ track.insertBefore(card(r),first); if(dup) dup.insertBefore(card(r),dFirst); });
+  }).catch(()=>{});
+})();
 </script>
 </body>
 </html>
