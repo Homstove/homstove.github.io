@@ -79,7 +79,7 @@
     "@type": "Offer",
     "itemOffered": {
      "@type": "Product",
-     "name": "Alsi Ladu (alsi ke laddu)",
+     "name": "Alsi Ladu (alsi ki pinni)",
      "url": "https://homstove.github.io/alsi-ladu.html",
      "description": "Flaxseed laddu with walnuts, almonds, gond and seeds, roasted in desi ghee and sweetened with gurr. Price per kg.",
      "image": "https://homstove.github.io/img/alsi.jpg"
@@ -93,7 +93,7 @@
      "@type": "Product",
      "name": "Nashasta Ladu (nashasta pinni)",
      "url": "https://homstove.github.io/nashasta-ladu.html",
-     "description": "Traditional winter nashasta laddu with dry fruit, made with shakar. Price per kg.",
+     "description": "Traditional winter nashasta laddu made with pure, natural, homemade nashasta, dry fruit and shakar. Price per kg.",
      "image": "https://homstove.github.io/img/nashasta.jpg"
     },
     "price": "3200",
@@ -1128,10 +1128,10 @@
 const WA = "923315680310";
 const FREE = 5000;
 const products = [
-  {id:"alsi", url:"alsi-ladu.html", name:"Alsi Ladu", sub:"Flaxseed ladu", img:"img/alsi.jpg", price:3200, unit:"kg", step:0.5, tag:"No white sugar",
+  {id:"alsi", url:"alsi-ladu.html", name:"Alsi Ladu", sub:"Alsi ki pinni · flaxseed ladu", img:"img/alsi.jpg", price:3200, unit:"kg", step:0.5, tag:"No white sugar",
    desc:"Flaxseed, walnuts, almonds, gond and seeds, roasted in desi ghee and sweetened with gurr.", group:"sweets"},
   {id:"nashasta", url:"nashasta-ladu.html", name:"Nashasta Ladu", sub:"Traditional winter ladu", img:"img/nashasta.jpg", price:3200, unit:"kg", step:0.5, tag:"Winter special",
-   desc:"Traditional nashasta ladu with dry fruit, made with shakar (jaggery). Lovely with a hot cup of chai.", group:"sweets"},
+   desc:"Made with pure, natural nashasta we make at home, blended with care with dry fruit and shakar. Lovely with a hot cup of chai.", group:"sweets"},
   {id:"tikki", url:"channay-ki-daal-ki-tikki.html", name:"Channay ki Daal ki Tikki", sub:"Doodh mein bhigoyi daal", img:"img/halwa.jpg", price:1800, unit:"kg", step:0.5, tag:"Ammi's recipe",
    desc:"Chana daal soaked in milk and slow-cooked, then set and cut into tikkis, topped with almonds and pistachios.", group:"sweets"},
   {id:"kabab", url:"chicken-shami-kabab.html", name:"Chicken Shami Kabab", sub:"Frozen · ready to fry", img:"img/kabab.jpg", price:500, unit:"dozen", step:1, tag:"Heat · Fry · Enjoy",
@@ -1144,6 +1144,10 @@ const save = ()=>{ try{ localStorage.setItem("homstove-cart", JSON.stringify(car
 const rs = n => "Rs. " + Math.round(n).toLocaleString("en-PK");
 const q = (p,n) => n + " " + p.unit;
 const round = n => Math.round(n*10)/10;
+function showPick(p){
+  document.querySelectorAll('[data-pickout="'+p.id+'"],[data-qtyout="'+p.id+'"]').forEach(o=>o.textContent = q(p,pick[p.id]));
+  document.querySelectorAll('[data-priceout="'+p.id+'"]').forEach(o=>o.textContent = rs(pick[p.id]*p.price));
+}
 
 function card(p){
   return `<article class="pc">
@@ -1152,9 +1156,9 @@ function card(p){
       <div class="sub">${p.sub}</div>
       <h3><a href="${p.url}">${p.name}</a></h3>
       <p>${p.desc} <a class="pc-more" href="${p.url}">See details →</a></p>
-      <div class="price">${rs(p.price)} <small>/ ${p.unit}</small></div>
+      <div class="price"><span data-priceout="${p.id}">${rs(p.price*p.step)}</span> <small>for <span data-qtyout="${p.id}">${q(p,p.step)}</span> · ${rs(p.price)} / ${p.unit}</small></div>
       <div class="buy">
-        <div class="step"><button type="button" data-pick="${p.id}" data-d="-1" aria-label="Less ${p.name}">−</button><output id="pick-${p.id}">${q(p,p.step)}</output><button type="button" data-pick="${p.id}" data-d="1" aria-label="More ${p.name}">+</button></div>
+        <div class="step"><button type="button" data-pick="${p.id}" data-d="-1" aria-label="Less ${p.name}">−</button><output id="pick-${p.id}" data-pickout="${p.id}">${q(p,p.step)}</output><button type="button" data-pick="${p.id}" data-d="1" aria-label="More ${p.name}">+</button></div>
         <button class="btn btn-green add" type="button" data-add="${p.id}"><svg width="17" height="17"><use href="#bag"/></svg>Add to cart</button>
       </div>
     </div></article>`;
@@ -1170,7 +1174,7 @@ function toast(t){ const el=document.getElementById("toast"); el.textContent=t; 
 
 document.addEventListener("click", e=>{
   const pb = e.target.closest("[data-pick]");
-  if(pb){ const p = products.find(x=>x.id===pb.dataset.pick); pick[p.id] = Math.max(p.step, round(pick[p.id] + p.step*Number(pb.dataset.d))); document.getElementById("pick-"+p.id).textContent = q(p,pick[p.id]); return; }
+  if(pb){ const p = products.find(x=>x.id===pb.dataset.pick); pick[p.id] = Math.max(p.step, round(pick[p.id] + p.step*Number(pb.dataset.d))); showPick(p); return; }
   const ab = e.target.closest("[data-add]");
   if(ab){ const p = products.find(x=>x.id===ab.dataset.add); cart[p.id] = round((cart[p.id]||0) + pick[p.id]); save(); render();
     ab.classList.add("done"); ab.lastChild.textContent = "Added ✓"; setTimeout(()=>{ab.classList.remove("done"); ab.lastChild.textContent="Add to cart";},1600);

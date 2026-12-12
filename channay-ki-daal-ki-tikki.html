@@ -739,6 +739,51 @@
   @media(max-width:760px){.watch{grid-template-columns:1fr;gap:34px;justify-items:center}.watch .wtext{text-align:center}.watch .eyebrow{justify-content:center}.perfect{justify-content:center}.more{grid-template-columns:1fr}.sbar{display:flex}.fab{bottom:84px}.band{padding:64px 0}}
   @media(max-width:560px){.why{grid-template-columns:1fr}.steps.n4,.steps.n3{grid-template-columns:1fr}.trust{grid-template-columns:1fr}.reel{width:100%;max-width:330px}.pricing .fd{margin-left:0}.buybox{padding:20px 18px}}
 </style>
+<style>
+  /* ===== Product page layout v2: calmer, more breathing room ===== */
+  .hero2{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;padding:30px 0 70px}
+  .h2-photo{position:relative;border-radius:30px;overflow:hidden;box-shadow:0 34px 70px -40px rgba(19,52,42,.6)}
+  .h2-photo img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .h2-photo .ribbon{top:22px;left:22px}
+  .h2-info{max-width:500px}
+  .h2-info .eyebrow{margin-bottom:14px}
+  .h2-info h1{font-family:var(--serif);font-weight:800;color:var(--green);font-size:clamp(2.5rem,4.4vw,3.7rem);line-height:1.02;letter-spacing:-.01em}
+  .h2-info h1 em{display:block;font-family:var(--script);font-style:normal;font-weight:400;color:var(--gold);font-size:.6em;margin-top:10px;letter-spacing:0}
+  .h2-info .aka{color:var(--muted);font-size:.9rem;margin-top:10px}
+  .h2-info .hook{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.3rem;color:var(--green-2);line-height:1.45;margin:28px 0 12px;padding:0;border:0}
+  .h2-info .short{font-size:1.05rem;color:#4b4f4a;line-height:1.7}
+  .buy2{margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
+  .buy2 .pricing{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .buy2 .pricing b{font-family:var(--serif);font-size:2.4rem;color:var(--green);font-weight:800;line-height:1}
+  .buy2 .pricing small{color:var(--muted);font-size:.98rem}
+  .buy2 .buy{gap:12px;margin-bottom:12px}
+  .buy2 .add{flex:1}
+  .buy2 .btn-wa{width:100%}
+  .buy2 .alt-num{display:block;text-align:center;margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .trust2{background:var(--green);color:#f3e7cc}
+  .trust2 .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+  .trust2 span{display:flex;align-items:center;gap:10px;font-size:.9rem;font-weight:500;letter-spacing:.02em}
+  .trust2 svg{width:22px;height:22px;color:var(--gold-2)}
+  .story2{display:grid;grid-template-columns:auto 1fr;gap:80px;align-items:center;max-width:1000px;margin:0 auto}
+  .story2 .reel{width:300px}
+  .s2-text h2{font-family:var(--serif);font-weight:800;color:var(--green);font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.12;margin:14px 0 22px}
+  .s2-text h2 em{display:block;font-family:var(--script);font-style:normal;font-weight:400;color:var(--gold)}
+  .s2-text p{font-size:1.08rem;color:#3c403b;line-height:1.8;margin-bottom:16px}
+  .s2-text p:last-of-type{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--green-2);font-size:1.2rem}
+  .s2-text .perfect{margin-top:26px;align-items:center}
+  .s2-text .perfect b{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-right:6px}
+  .s2-text .perfect span{background:var(--ivory);padding:7px 14px;font-size:.88rem}
+  .why3{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;max-width:1040px;margin:0 auto;text-align:center}
+  .why3 .ic{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#fff;border:1px solid var(--line);margin:0 auto 20px}
+  .why3 svg{width:34px;height:34px;color:var(--gold)}
+  .why3 h3{font-family:var(--serif);font-weight:700;color:var(--green);font-size:1.35rem;margin-bottom:10px}
+  .why3 p{color:#4b4f4a;font-size:1rem;line-height:1.7}
+  .band{padding:96px 0}
+  .head{margin-bottom:54px}
+  @media(max-width:980px){.hero2{grid-template-columns:1fr;gap:38px;padding-bottom:56px}.h2-info{max-width:none}.trust2 .wrap{justify-content:center;gap:12px 26px}}
+  @media(max-width:860px){.story2{grid-template-columns:1fr;gap:40px;justify-items:center}.s2-text{text-align:center}.s2-text .eyebrow{justify-content:center}.s2-text .perfect{justify-content:center}.why3{grid-template-columns:1fr;gap:42px;max-width:460px}}
+  @media(max-width:560px){.band{padding:64px 0}.story2 .reel{width:100%;max-width:300px}.trust2 .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}.trust2 span{font-size:.82rem}.h2-info .hook{margin-top:22px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -782,64 +827,57 @@
 <main id="top">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="index.html#shop">Chai ka Saathi</a><span>›</span>Channay ki Daal ki Tikki</nav>
-    <section class="pd">
-      <div class="pd-media">
-        <div class="pd-photo"><img id="mainImg" src="img/halwa.jpg" alt="Homstove Channay ki Daal ki Tikki topped with almonds and pistachios" width="800" height="800" fetchpriority="high"><span class="ribbon">Ammi's recipe</span></div>
-        <div class="pd-thumbs">
-          <button type="button" class="on" aria-label="Show photo"><img src="img/halwa.jpg" alt=""></button>
-          <button type="button" class="vthumb" data-src="video/daal-tikki-wide.mp4" aria-label="Play the Channay ki Daal ki Tikki video"><img src="video/daal-tikki-wide.jpg" alt=""><span class="pl">▶</span></button>
-        </div>
-      </div>
-      <div class="pd-info">
+    <section class="hero2">
+      <div class="h2-photo"><img src="img/halwa.jpg" alt="Homstove Channay ki Daal ki Tikki topped with almonds and pistachios" width="800" height="800" fetchpriority="high"><span class="ribbon">Ammi's recipe</span></div>
+      <div class="h2-info">
         <div class="eyebrow">Homstove Saughaat</div>
         <h1>Channay ki Daal ki Tikki <em>doodh mein bhigoyi daal</em></h1>
         <p class="aka">A traditional chana daal sweet, cut into tikkis</p>
         <p class="hook">Some sweets you buy. This one you remember.</p>
-        <p class="lede">We soak chana daal in milk and slow-cook it with patience until it turns rich and golden. Then we set it in a tray, cut it into neat tikkis and top each one with almonds and pistachios. It's Ammi Jaan's recipe, and it tastes the way homemade mithai is supposed to taste.</p>
-        <div class="badges"><span>Daal soaked in milk</span><span>Topped with badaam &amp; pista</span><span>Ready-cut tikkis</span></div>
-        <div class="buybox" id="buy">
-          <div class="pricing"><b data-priceout="tikki">Rs. 900</b><small>for <span data-qtyout="tikki">0.5 kg</span> · Rs. 1,800 per kg</small><span class="fd">Free delivery above Rs. 5,000</span></div>
+        <p class="short">Chana daal soaked in milk, slow-cooked with patience and finished with badaam and pista. It's Ammi Jaan's recipe, made with love.</p>
+        <div class="buy2" id="buy">
+          <div class="pricing"><b data-priceout="tikki">Rs. 900</b><small>for <span data-qtyout="tikki">0.5 kg</span> · Rs. 1,800 per kg</small></div>
           <div class="buy">
             <div class="step"><button type="button" data-pick="tikki" data-d="-1" aria-label="Less Channay ki Daal ki Tikki">−</button><output id="pick-tikki" data-pickout="tikki">0.5 kg</output><button type="button" data-pick="tikki" data-d="1" aria-label="More Channay ki Daal ki Tikki">+</button></div>
             <button class="btn btn-green add" type="button" data-add="tikki"><svg width="17" height="17"><use href="#bag"/></svg>Add to cart</button>
           </div>
-          <div class="or">or</div>
           <a class="btn btn-wa wa-link" data-order="Channay ki Daal ki Tikki" href="#"><svg width="18" height="18"><use href="#wa"/></svg>Order on WhatsApp</a>
-          <span class="alt-num">Prefer the other number? <a class="wa-link" data-order="Channay ki Daal ki Tikki" data-num="923165187711" href="#">0316 5187711</a></span>
-          <ul class="trust">
-            <li><svg><use href="#home"/></svg>Homemade, from Ammi Jaan's kitchen</li>
-            <li><svg><use href="#truck"/></svg>Delivered in Rawalpindi &amp; Islamabad</li>
-            <li><svg><use href="#gift"/></svg>Gift packing on request</li>
-            <li><svg><use href="#leaf"/></svg>Pay by bank, JazzCash, Easypaisa or NayaPay</li>
-          </ul>
+          <span class="alt-num">or WhatsApp <a class="wa-link" data-order="Channay ki Daal ki Tikki" data-num="923165187711" href="#">0316 5187711</a></span>
         </div>
       </div>
     </section>
   </div>
 
+  <div class="trust2"><div class="wrap">
+    <span><svg><use href="#home"/></svg>Homemade with love</span>
+    <span><svg><use href="#truck"/></svg>Free delivery above Rs. 5,000</span>
+    <span><svg><use href="#gift"/></svg>Gift packing on request</span>
+    <span><svg><use href="#leaf"/></svg>Rawalpindi &amp; Islamabad</span>
+  </div></div>
+
   <section class="band white"><div class="wrap">
-    <div class="head"><div class="eyebrow">Why you'll love it</div><h2>Made slowly, <em>the proper way</em></h2></div>
-    <div class="why"><article><svg><use href="#leaf"/></svg><h3>Soaked in milk</h3><p>The chana daal is soaked in milk before cooking. That gives the tikki its soft, rich, melt-in-the-mouth texture.</p></article><article><svg><use href="#home"/></svg><h3>Slow-cooked at home</h3><p>There's no rushing this one. It is cooked slowly at home until the daal is deep golden and full of flavour.</p></article><article><svg><use href="#gift"/></svg><h3>Badaam &amp; pista on every piece</h3><p>Each tikki is topped with almonds and pistachios, so it looks as good on a serving plate as it tastes.</p></article><article><svg><use href="#truck"/></svg><h3>Easy to serve</h3><p>It comes already cut into tikkis. Just open the box and put it out for guests with chai.</p></article></div>
+    <div class="story2">
+      <div class="reel"><video src="video/daal-tikki.mp4" poster="video/daal-tikki.jpg" controls playsinline preload="none" aria-label="Channay ki Daal ki Tikki video"></video></div>
+      <div class="s2-text">
+        <div class="eyebrow">Our story</div>
+        <h2>Cooked slowly, <em>served with love</em></h2>
+        <p>There are no shortcuts in this recipe. We soak the chana daal in milk, then cook it slowly, stirring with patience, until it turns rich and golden.</p><p>We pour our love into every tray, set it with care and finish each tikki with almonds and pistachios.</p><p>It's Ammi Jaan's recipe, and it tastes like celebrations at home.</p>
+        <div class="perfect"><b>Perfect for</b><span>Guests at short notice</span><span>Eid &amp; family dawats</span><span>Evening chai</span><span>Sharing good news</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="head"><div class="eyebrow">Why you'll love it</div><h2>The proper way, <em>with patience</em></h2></div>
+    <div class="why3"><article><span class="ic"><svg><use href="#leaf"/></svg></span><h3>Soaked in milk</h3><p>The chana daal is soaked in milk before cooking. That's what makes it so soft and rich.</p></article><article><span class="ic"><svg><use href="#home"/></svg></span><h3>Slow-cooked at home</h3><p>We cook it slowly in our home kitchen until it's deep golden and full of flavour.</p></article><article><span class="ic"><svg><use href="#gift"/></svg></span><h3>Ready to serve</h3><p>It comes already cut into tikkis and topped with badaam and pista, so you can put it straight out for guests.</p></article></div>
   </div></section>
 
   
   <section class="band white"><div class="wrap">
       <div class="head"><div class="eyebrow">How it's made</div><h2>From our kitchen, <em>step by step</em></h2></div>
-      <div class="steps n4"><div><b>Soak</b><p>Chana daal is soaked in milk.</p></div><div><b>Slow-cook</b><p>It's cooked patiently until rich and golden.</p></div><div><b>Set &amp; cut</b><p>Spread in a tray, set, and cut into tikkis.</p></div><div><b>Top</b><p>Finished with almonds and pistachios.</p></div></div></div></section>
+      <div class="steps n4"><div><b>Soak</b><p>Chana daal is soaked in milk.</p></div><div><b>Slow-cook</b><p>Cooked with patience until rich and golden.</p></div><div><b>Set &amp; cut</b><p>Set in a tray and cut into tikkis.</p></div><div><b>Top</b><p>Finished with almonds and pistachios.</p></div></div></div></section>
 
   <section class="band"><div class="wrap">
-    <div class="watch wide">
-      <div class="reel"><video src="video/daal-tikki-wide.mp4" poster="video/daal-tikki-wide.jpg" controls playsinline preload="none"></video></div>
-      <div class="wtext">
-        <div class="eyebrow">Watch &amp; enjoy</div>
-        <h2>Perfect <em>for…</em></h2>
-        <p>Channay ki Daal ki Tikki fits right into everyday life and special days too.</p>
-        <div class="perfect"><span>Guests at short notice</span><span>Eid &amp; family dawats</span><span>Evening chai</span><span>Mithai for good news</span><span>A sweet gift that isn't from a shop</span></div>
-      </div>
-    </div>
-  </div></section>
-
-  <section class="band white"><div class="wrap">
     <div class="head"><div class="eyebrow">What our customers say</div><h2>Loved by <em>our families</em></h2></div>
     <div class="prv"><div class="rev-card"><div class="stars">★★★★★</div><p class="rev-text">"Consistent in cleanliness and quality. Fast delivery · Healthy options · Great food · Great dessert"</p>
       <div class="rev-author"><div class="rev-av">US</div><div><b>Urgunoon Saleem Khan</b><br><small>via Facebook · about Homstove</small></div></div></div><div class="rev-card"><div class="stars">★★★★★</div><p class="rev-text">"Perfect in taste... Loved it ❤️"</p>
@@ -848,19 +886,19 @@
     <div class="prv-cta"><a href="index.html#leave-review">Tried our Channay ki Daal ki Tikki? Leave a review →</a></div>
   </div></section>
 
-  <section class="band"><div class="wrap">
+  <section class="band white"><div class="wrap">
     <div class="head"><div class="eyebrow">Good to know</div><h2>Questions, <em>answered</em></h2></div>
     <div class="faq"><details open><summary>Is this the same as channay ki daal ka halwa?</summary><p>It's made from the same chana daal, but we set it and cut it into tikkis (squares) topped with almonds and pistachios, so it's easy to serve and share.</p></details><details><summary>How do I order?</summary><p>Choose your quantity and tap <b>Add to cart</b>, then send your order from the cart on WhatsApp. You can also tap <b>Order on WhatsApp</b> or message us on 0331 5680310 or 0316 5187711. We'll confirm the final price and delivery on WhatsApp.</p></details><details><summary>Where do you deliver?</summary><p>We deliver across Rawalpindi and Islamabad.</p></details><details><summary>How much is delivery?</summary><p>Delivery is free on orders above Rs. 5,000. For smaller orders, we'll tell you the delivery charge on WhatsApp before you pay.</p></details><details><summary>How do I pay?</summary><p>Payment is taken in advance by bank transfer, JazzCash, Easypaisa or NayaPay. We'll share the details when we confirm your order.</p></details><details><summary>What's the smallest quantity I can order?</summary><p>You can order from half a kilo. For bigger or custom quantities, just message us.</p></details><details><summary>Can I send it as a gift?</summary><p>Yes. Add the recipient's details and any gift-packing request in the <b>Anything else?</b> box in your cart, or tell us on WhatsApp.</p></details></div>
   </div></section>
 
-  <section class="band white"><div class="wrap">
+  <section class="band"><div class="wrap">
     <div class="head"><div class="eyebrow">Complete your order</div><h2>You might <em>also love</em></h2><p>Mix and match. Orders above Rs. 5,000 get free delivery.</p></div>
     <div class="more"><a href="alsi-ladu.html"><img src="img/alsi.jpg" alt="Homstove Alsi Ladu" loading="lazy"><div><b>Alsi Ladu</b><span>Rs. 3,200 / kg</span><i>View details →</i></div></a><a href="nashasta-ladu.html"><img src="img/nashasta.jpg" alt="Homstove Nashasta Ladu" loading="lazy"><div><b>Nashasta Ladu</b><span>Rs. 3,200 / kg</span><i>View details →</i></div></a><a href="chicken-shami-kabab.html"><img src="img/kabab.jpg" alt="Homstove Chicken Shami Kabab" loading="lazy"><div><b>Chicken Shami Kabab</b><span>Rs. 500 / dozen</span><i>View details →</i></div></a></div>
   </div></section>
 
   <section class="closer"><div class="wrap">
     <h2>Ghar ki mithai, <em>ghar tak.</em></h2>
-    <p>At Rs. 1,800 a kilo, it's the easiest way to put something homemade and special on the table. Order now on WhatsApp.</p>
+    <p>Put something homemade and made with love on the table. Order now and we'll deliver it to your door.</p>
     <div class="ctas"><a class="btn btn-gold" href="#buy">Add to cart</a><a class="btn btn-line wa-link" data-order="Channay ki Daal ki Tikki" href="#"><svg width="18" height="18"><use href="#wa"/></svg>Order on WhatsApp</a></div>
     <div class="tagl">Jo alfaaz na keh sakay, wo saughaat keh de ♡</div>
   </div></section>
@@ -1066,7 +1104,7 @@ render();
 </script>
 <script>
 (function(){
-  var main=document.getElementById("mainImg"), buy=document.getElementById("buy"), bar=document.getElementById("sbar");
+  var buy=document.getElementById("buy"), bar=document.getElementById("sbar");
   if("IntersectionObserver" in window){
     new IntersectionObserver(function(e){ bar.classList.toggle("on", !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(buy);
   }
