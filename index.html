@@ -474,6 +474,19 @@
   .hero{min-height:calc(100svh - 230px)}
   @media(max-width:760px){.hdr2 .hrow{height:auto;padding:10px 0 8px}.hlogo{width:58px;height:58px}.hhouse{font-size:.66rem;letter-spacing:.24em;margin-top:5px}.hbrand .htag{font-size:1.05rem;max-width:none;white-space:nowrap}section{scroll-margin-top:170px}}
   @media(max-width:380px){.hbrand .htag{font-size:.92rem}}
+
+  /* ===== Header v4: rectangular logo in left corner, tagline centred ===== */
+  .hbrand{justify-self:start;align-items:center}
+  .hlogo{height:80px;width:auto;border-radius:8px;filter:drop-shadow(0 4px 10px rgba(19,52,42,.25))}
+  .hhouse{margin-top:6px;font-size:.68rem;letter-spacing:.24em;padding-left:.24em}
+  .hrow>.htag{justify-self:center;text-align:center;font-size:1.6rem;white-space:nowrap}
+  section{scroll-margin-top:175px}
+  .hero{min-height:calc(100svh - 210px)}
+  @media(max-width:760px){.hlogo{height:48px;width:auto}.hhouse{font-size:.5rem;letter-spacing:.1em;margin-top:4px;white-space:nowrap;padding-left:0}.hbrand{align-items:flex-start}.hrow>.htag{font-size:1rem;white-space:normal;max-width:180px;line-height:1.2}.hdr2 .hrow{gap:8px}}
+
+  /* tagline in italics */
+  .hrow>.htag{font-family:var(--serif);font-style:italic;font-weight:600;letter-spacing:.01em}
+  .hrow>.htag i{font-style:normal}
 </style>
 </head>
 <body>
@@ -492,16 +505,14 @@
 <div class="topbar">Free delivery on orders above Rs. 5,000 · Rawalpindi &amp; Islamabad</div>
 <header class="hdr2">
   <div class="wrap hrow">
-    <div class="nav-l">
+    <a class="hbrand" href="#top" aria-label="Homstove home">
+      <img class="hlogo" src="img/logo-wide-hd.png" alt="Homstove">
+      <span class="hhouse">The House of Taste</span>
+    </a>
+    <span class="htag">Made with love. Served with nostalgia. <i>♡</i></span>
+    <div class="nav-r">
       <a class="icon-btn hide-sm" href="https://www.instagram.com/homstove/" target="_blank" rel="noopener" aria-label="Homstove on Instagram"><svg><use href="#ig"/></svg></a>
       <a class="icon-btn hide-sm" href="https://www.facebook.com/homstove/" target="_blank" rel="noopener" aria-label="Homstove on Facebook"><svg><use href="#fb"/></svg></a>
-    </div>
-    <a class="hbrand" href="#top" aria-label="Homstove home">
-      <img class="hlogo" src="img/logo-round.png" alt="Homstove">
-      <span class="hhouse">The House of Taste</span>
-      <span class="htag">Made with love. Served with nostalgia. <i>♡</i></span>
-    </a>
-    <div class="nav-r">
       <button class="icon-btn" type="button" data-open-cart aria-label="Open cart"><svg><use href="#bag"/></svg><span class="badge" data-count></span></button>
     </div>
   </div>
