@@ -462,6 +462,18 @@
   .rv-done p{color:#4b4f4a;margin:8px 0 0}
   .rv-box.sent form{display:none}
   .rv-box.sent .rv-done{display:block}
+
+  /* ===== Header v3: one centred logo, name line and tagline below ===== */
+  .hdr2 .hrow{height:auto;padding:14px 0 12px}
+  .nav-l{justify-self:start;display:flex;gap:10px}
+  .hbrand{display:flex;flex-direction:column;align-items:center;text-decoration:none;text-align:center}
+  .hlogo{width:78px;height:78px;border-radius:50%;filter:drop-shadow(0 4px 10px rgba(19,52,42,.3))}
+  .hhouse{margin-top:8px;font-family:var(--serif);font-weight:700;font-size:.82rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);padding-left:.32em}
+  .hbrand .htag{margin-top:2px;font-size:1.45rem;white-space:nowrap}
+  section{scroll-margin-top:205px}
+  .hero{min-height:calc(100svh - 230px)}
+  @media(max-width:760px){.hdr2 .hrow{height:auto;padding:10px 0 8px}.hlogo{width:58px;height:58px}.hhouse{font-size:.66rem;letter-spacing:.24em;margin-top:5px}.hbrand .htag{font-size:1.05rem;max-width:none;white-space:nowrap}section{scroll-margin-top:170px}}
+  @media(max-width:380px){.hbrand .htag{font-size:.92rem}}
 </style>
 </head>
 <body>
@@ -480,14 +492,16 @@
 <div class="topbar">Free delivery on orders above Rs. 5,000 · Rawalpindi &amp; Islamabad</div>
 <header class="hdr2">
   <div class="wrap hrow">
-    <a class="brand" href="#top" aria-label="Homstove home"><img class="brand-logo" src="img/logo-round.png" alt="Homstove · The House of Taste"></a>
-    <a class="hcenter" href="#top" aria-label="Homstove home">
-      <img class="wide-logo" src="img/logo-wide.png" alt="">
+    <div class="nav-l">
+      <a class="icon-btn hide-sm" href="https://www.instagram.com/homstove/" target="_blank" rel="noopener" aria-label="Homstove on Instagram"><svg><use href="#ig"/></svg></a>
+      <a class="icon-btn hide-sm" href="https://www.facebook.com/homstove/" target="_blank" rel="noopener" aria-label="Homstove on Facebook"><svg><use href="#fb"/></svg></a>
+    </div>
+    <a class="hbrand" href="#top" aria-label="Homstove home">
+      <img class="hlogo" src="img/logo-round.png" alt="Homstove">
+      <span class="hhouse">The House of Taste</span>
       <span class="htag">Made with love. Served with nostalgia. <i>♡</i></span>
     </a>
     <div class="nav-r">
-      <a class="icon-btn hide-sm" href="https://www.instagram.com/homstove/" target="_blank" rel="noopener" aria-label="Homstove on Instagram"><svg><use href="#ig"/></svg></a>
-      <a class="icon-btn hide-sm" href="https://www.facebook.com/homstove/" target="_blank" rel="noopener" aria-label="Homstove on Facebook"><svg><use href="#fb"/></svg></a>
       <button class="icon-btn" type="button" data-open-cart aria-label="Open cart"><svg><use href="#bag"/></svg><span class="badge" data-count></span></button>
     </div>
   </div>
