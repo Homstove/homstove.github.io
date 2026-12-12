@@ -80,6 +80,7 @@
     "itemOffered": {
      "@type": "Product",
      "name": "Alsi Ladu (alsi ke laddu)",
+     "url": "https://homstove.github.io/alsi-ladu.html",
      "description": "Flaxseed laddu with walnuts, almonds, gond and seeds, roasted in desi ghee and sweetened with gurr. Price per kg.",
      "image": "https://homstove.github.io/img/alsi.jpg"
     },
@@ -91,6 +92,7 @@
     "itemOffered": {
      "@type": "Product",
      "name": "Nashasta Ladu (nashasta pinni)",
+     "url": "https://homstove.github.io/nashasta-ladu.html",
      "description": "Traditional winter nashasta laddu with dry fruit, made with shakar. Price per kg.",
      "image": "https://homstove.github.io/img/nashasta.jpg"
     },
@@ -102,6 +104,7 @@
     "itemOffered": {
      "@type": "Product",
      "name": "Channay ki Daal ki Tikki",
+     "url": "https://homstove.github.io/channay-ki-daal-ki-tikki.html",
      "description": "Chana daal soaked in milk, slow-cooked and cut into tikkis with almonds and pistachios. Price per kg.",
      "image": "https://homstove.github.io/img/halwa.jpg"
     },
@@ -113,6 +116,7 @@
     "itemOffered": {
      "@type": "Product",
      "name": "Chicken Shami Kabab (frozen)",
+     "url": "https://homstove.github.io/chicken-shami-kabab.html",
      "description": "Homestyle frozen chicken shami kababs, ready to fry. Price per dozen.",
      "image": "https://homstove.github.io/img/kabab.jpg"
     },
@@ -604,6 +608,9 @@
   /* tagline in italics */
   .hrow>.htag{font-family:var(--serif);font-style:italic;font-weight:600;letter-spacing:.01em}
   .hrow>.htag i{font-style:normal}
+  .pc h3 a{text-decoration:none;color:inherit}.pc h3 a:hover{color:var(--gold)}
+  .pc a.ph{display:block}
+  .pc-more{color:var(--gold);font-weight:600;text-decoration:none;white-space:nowrap}.pc-more:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -692,11 +699,11 @@
       <div class="fgrid">
         <div id="frozenCard" style="display:contents"></div>
         <article class="pc soon">
-          <div class="ph"><video src="video/seekh-kabab.mp4" poster="video/seekh-kabab.jpg" autoplay muted loop playsinline></video><span class="ribbon">Coming soon</span></div>
+          <a class="ph" href="seekh-kabab.html"><video src="video/seekh-kabab.mp4" poster="video/seekh-kabab.jpg" autoplay muted loop playsinline></video><span class="ribbon">Coming soon</span></a>
           <div class="bd">
             <div class="sub">Frozen · launching soon</div>
-            <h3>Seekh Kabab</h3>
-            <p>Something new is on its way from the Homstove kitchen. Message us and we'll tell you as soon as it's ready to order.</p>
+            <h3><a href="seekh-kabab.html">Seekh Kabab</a></h3>
+            <p>Something new is on its way from the Homstove kitchen. Message us and we'll tell you as soon as it's ready to order. <a class="pc-more" href="seekh-kabab.html">See details →</a></p>
             <div class="price">Coming soon</div>
             <div class="buy"><a class="btn btn-outline add wa-link" data-item="the upcoming Seekh Kabab. Please let me know when it launches" href="#"><svg width="18" height="18"><use href="#wa"/></svg>Notify me</a></div>
           </div>
@@ -1057,11 +1064,11 @@
     <div>
       <h4>Shop</h4>
       <ul>
-        <li><a href="#shop">Alsi Ladu</a></li>
-        <li><a href="#shop">Nashasta Ladu</a></li>
-        <li><a href="#shop">Channay ki Daal ki Tikki</a></li>
-        <li><a href="#frozen">Chicken Shami Kabab</a></li>
-        <li><a href="#frozen">Seekh Kabab (coming soon)</a></li>
+        <li><a href="alsi-ladu.html">Alsi Ladu</a></li>
+        <li><a href="nashasta-ladu.html">Nashasta Ladu</a></li>
+        <li><a href="channay-ki-daal-ki-tikki.html">Channay ki Daal ki Tikki</a></li>
+        <li><a href="chicken-shami-kabab.html">Chicken Shami Kabab</a></li>
+        <li><a href="seekh-kabab.html">Seekh Kabab (coming soon)</a></li>
       </ul>
     </div>
     <div>
@@ -1121,13 +1128,13 @@
 const WA = "923315680310";
 const FREE = 5000;
 const products = [
-  {id:"alsi", name:"Alsi Ladu", sub:"Flaxseed ladu", img:"img/alsi.jpg", price:3200, unit:"kg", step:0.5, tag:"No white sugar",
+  {id:"alsi", url:"alsi-ladu.html", name:"Alsi Ladu", sub:"Flaxseed ladu", img:"img/alsi.jpg", price:3200, unit:"kg", step:0.5, tag:"No white sugar",
    desc:"Flaxseed, walnuts, almonds, gond and seeds, roasted in desi ghee and sweetened with gurr.", group:"sweets"},
-  {id:"nashasta", name:"Nashasta Ladu", sub:"Traditional winter ladu", img:"img/nashasta.jpg", price:3200, unit:"kg", step:0.5, tag:"Winter special",
+  {id:"nashasta", url:"nashasta-ladu.html", name:"Nashasta Ladu", sub:"Traditional winter ladu", img:"img/nashasta.jpg", price:3200, unit:"kg", step:0.5, tag:"Winter special",
    desc:"Traditional nashasta ladu with dry fruit, made with shakar (jaggery). Lovely with a hot cup of chai.", group:"sweets"},
-  {id:"tikki", name:"Channay ki Daal ki Tikki", sub:"Doodh mein bhigoyi daal", img:"img/halwa.jpg", price:1800, unit:"kg", step:0.5, tag:"Ammi's recipe",
+  {id:"tikki", url:"channay-ki-daal-ki-tikki.html", name:"Channay ki Daal ki Tikki", sub:"Doodh mein bhigoyi daal", img:"img/halwa.jpg", price:1800, unit:"kg", step:0.5, tag:"Ammi's recipe",
    desc:"Chana daal soaked in milk and slow-cooked, then set and cut into tikkis, topped with almonds and pistachios.", group:"sweets"},
-  {id:"kabab", name:"Chicken Shami Kabab", sub:"Frozen · ready to fry", img:"img/kabab.jpg", price:500, unit:"dozen", step:1, tag:"Heat · Fry · Enjoy",
+  {id:"kabab", url:"chicken-shami-kabab.html", name:"Chicken Shami Kabab", sub:"Frozen · ready to fry", img:"img/kabab.jpg", price:500, unit:"dozen", step:1, tag:"Heat · Fry · Enjoy",
    desc:"Homestyle chicken shami kababs, frozen and ready to fry. Serve with chutney and onions, or roll into a paratha.", group:"frozen"}
 ];
 const pick = Object.fromEntries(products.map(p=>[p.id,p.step]));
@@ -1140,11 +1147,11 @@ const round = n => Math.round(n*10)/10;
 
 function card(p){
   return `<article class="pc">
-    <div class="ph"><img src="${p.img}" alt="Homstove ${p.name}" loading="lazy"><span class="ribbon">${p.tag}</span></div>
+    <a class="ph" href="${p.url}"><img src="${p.img}" alt="Homstove ${p.name}" loading="lazy"><span class="ribbon">${p.tag}</span></a>
     <div class="bd">
       <div class="sub">${p.sub}</div>
-      <h3>${p.name}</h3>
-      <p>${p.desc}</p>
+      <h3><a href="${p.url}">${p.name}</a></h3>
+      <p>${p.desc} <a class="pc-more" href="${p.url}">See details →</a></p>
       <div class="price">${rs(p.price)} <small>/ ${p.unit}</small></div>
       <div class="buy">
         <div class="step"><button type="button" data-pick="${p.id}" data-d="-1" aria-label="Less ${p.name}">−</button><output id="pick-${p.id}">${q(p,p.step)}</output><button type="button" data-pick="${p.id}" data-d="1" aria-label="More ${p.name}">+</button></div>
